@@ -1,0 +1,25 @@
+{
+  "title": "Convolutional Neural Networks for Sentence Classification",
+  "abstract": "We report on a series of experiments with convolutional neural networks (CNNs) trained on top of pre-trained word vectors for sentence-level classification tasks.",
+  "task_type": "text classification",
+  "domain": "nlp",
+  "model_name": "TextCNN",
+  "model_architecture": "Embedding -> parallel Conv1d (kernel sizes 3,4,5) -> max-pool -> dropout -> linear",
+  "dataset": ["MR", "SST-2"],
+  "loss_function": "cross_entropy",
+  "metrics": ["accuracy", "f1"],
+  "optimizer": "adam",
+  "batch_size": 32,
+  "epochs": 5,
+  "learning_rate": 0.001,
+  "key_contributions": [
+    "A simple CNN with little hyperparameter tuning achieves strong results on multiple benchmarks."
+  ],
+  "reproduction_assumptions": [
+    "Toy in-memory dataset used in place of the real benchmark.",
+    "Hyperparameters are best-effort guesses."
+  ],
+  "unsupported_or_unclear_parts": [
+    "Pretrained word vectors (e.g. word2vec) are not downloaded; embedding is learned from scratch."
+  ]
+}

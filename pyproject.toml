@@ -1,0 +1,17 @@
+[tool.pytest.ini_options]
+# Tell pytest to skip generated projects and the case study bundles.
+# They contain their own pytest fixtures (tests/test_smoke.py) and a
+# top-level package layout that can confuse collection if pytest
+# ever walks into them.
+norecursedirs = [
+    "generated_projects",
+    "docs/case_studies/generated",
+    ".cache",
+    ".git",
+    ".venv",
+    "venv",
+    "build",
+    "dist",
+    "node_modules",
+]
+testpaths = ["tests"]

@@ -1,0 +1,24 @@
+# Web framework
+fastapi>=0.110.0
+uvicorn[standard]>=0.27.0
+python-multipart>=0.0.9
+
+# Frontend
+streamlit>=1.30.0
+
+# PDF parsing
+PyMuPDF>=1.24.0
+pdfplumber>=0.11.0
+
+# Data validation / config
+pydantic>=2.5.0
+pyyaml>=6.0.1
+
+# ML
+torch>=2.1.0
+numpy>=1.24.0
+
+# Testing
+pytest>=8.0.0
+httpx>=0.26.0
+requests>=2.31.0

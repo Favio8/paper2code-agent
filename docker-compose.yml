@@ -1,0 +1,50 @@
+# Two services: backend (FastAPI) and frontend (Streamlit).
+# Both run on the same image — the frontend service just overrides
+# the CMD. Both default to PAPER2CODE_EXTRACTOR=mock and ship
+# without any API keys, without the Claude Code CLI, and without
+# downloading HuggingFace datasets.
+
+services:
+  backend:
+    build: .
+    image: paper2code-agent:latest
+    container_name: paper2code-backend
+    command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+    environment:
+      PAPER2CODE_EXTRACTOR: ${PAPER2CODE_EXTRACTOR:-mock}
+      PYTHONUNBUFFERED: "1"
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./generated_projects:/app/generated_projects
+      - ./.cache:/app/.cache
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8000/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+  frontend:
+    build: .
+    image: paper2code-agent:latest
+    container_name: paper2code-frontend
+    command:
+      - streamlit
+      - run
+      - frontend/streamlit_app.py
+      - --server.address=0.0.0.0
+      - --server.port=8501
+      - --server.headless=true
+    environment:
+      PAPER2CODE_BACKEND_URL: http://backend:8000
+      PAPER2CODE_EXTRACTOR: ${PAPER2CODE_EXTRACTOR:-mock}
+      PYTHONUNBUFFERED: "1"
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./generated_projects:/app/generated_projects
+      - ./.cache:/app/.cache
+    depends_on:
+      backend:
+        condition: service_healthy
